@@ -2,7 +2,7 @@ import { Atom } from "react-loading-indicators";
 
 export default function BlogLoading() {
   return (
-    <main className="page-main page-main--padded">
+    <main id="main-content" tabIndex={-1} className="page-main page-main--padded">
       <div className="container-x" role="status" aria-label="Loading blog">
         <div className="eyebrow-row">
           <span className="eyebrow-row__num">06</span>

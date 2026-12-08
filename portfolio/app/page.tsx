@@ -10,7 +10,7 @@ import { CurvySeparator } from "@/components/curvy-separator";
 export default function Home() {
   return (
     <>
-      <main className="page-main">
+      <main id="main-content" tabIndex={-1} className="page-main">
         <div className="hero-shell">
           <Hero />
         </div>

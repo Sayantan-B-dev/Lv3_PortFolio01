@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/site-header";
 import { Footer } from "@/components/footer";
 import { RouteLoader } from "@/components/route-loader";
 import { BackToTop } from "@/components/back-to-top";
+import { SkipLink } from "@/components/skip-link";
 import { GlowCursor } from "@/components/glow-cursor";
 import "./globals.css";
 
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`dark ${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
     >
       <body>
+        <SkipLink />
         {/* <GlowCursor
           color="#c4b5fd"
           secondaryColor="#8b5cf6"

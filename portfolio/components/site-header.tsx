@@ -28,6 +28,7 @@ export function SiteHeader() {
     }
   };
   const navRef = useRef<HTMLElement>(null);
+  const burgerRef = useRef<HTMLButtonElement>(null);
   const linkRefs = useRef(new Map<string, HTMLAnchorElement>());
   const [pill, setPill] = useState({ left: 0, width: 0, show: false });
 
@@ -45,6 +46,19 @@ export function SiteHeader() {
       document.body.style.overflow = "";
     };
   }, [isOpen ]);
+
+  // Escape closes the mobile menu and returns focus to the toggle.
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        burgerRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [isOpen]);
 
   // scroll-spy: which section owns the viewport middle
   useEffect(() => {
@@ -114,6 +128,7 @@ export function SiteHeader() {
                 else linkRefs.current.delete(link.href);
               }}
               href={link.href}
+              aria-current={active === link.href ? "page" : undefined}
               className={
                 active === link.href
                   ? "site-header__nav-link site-header__nav-link--active"
@@ -147,6 +162,7 @@ export function SiteHeader() {
           </a>
           <Link
             href="/blog"
+            aria-current={pathname === "/blog" ? "page" : undefined}
             className="site-header__blog"
           >
             Blog
@@ -159,6 +175,7 @@ export function SiteHeader() {
           </a>
           <button
             type="button"
+            ref={burgerRef}
             className="site-header__burger"
             aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
@@ -176,6 +193,7 @@ export function SiteHeader() {
             <a
               key={link.href}
               href={link.href}
+              aria-current={active === link.href ? "page" : undefined}
               className={
                 active === link.href
                   ? "site-header__mobile-link site-header__mobile-link--active"
@@ -189,6 +207,7 @@ export function SiteHeader() {
           ))}
           <Link
             href="/blog"
+            aria-current={pathname === "/blog" ? "page" : undefined}
             className="site-header__mobile-link"
             onClick={closeMenu}
           >

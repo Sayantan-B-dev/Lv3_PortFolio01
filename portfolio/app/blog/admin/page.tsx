@@ -90,7 +90,7 @@ export default function AdminStudio() {
   };
 
   return (
-    <main className="page-main page-main--padded">
+    <main id="main-content" tabIndex={-1} className="page-main page-main--padded">
       <div className="container-x">
         <div className="eyebrow-row">
           <span className="eyebrow-row__num">07</span>
