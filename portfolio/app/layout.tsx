@@ -5,6 +5,7 @@ import { SmoothScroll } from "@/components/smooth-scroll";
 import { SiteHeader } from "@/components/site-header";
 import { Footer } from "@/components/footer";
 import { RouteLoader } from "@/components/route-loader";
+import { BackToTop } from "@/components/back-to-top";
 import { GlowCursor } from "@/components/glow-cursor";
 import "./globals.css";
 
@@ -85,6 +86,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SiteHeader />
           {children}
           <Footer />
+          <BackToTop />
         </SmoothScroll>
       </body>
     </html>
