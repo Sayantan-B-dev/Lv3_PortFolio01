@@ -58,8 +58,14 @@
   color: var(--primary);
 }
 
-.contact-resume {
+.contact-actions {
   margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.contact-resume {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -83,6 +89,35 @@
   font-family: var(--font-mono);
   font-size: 0.62rem;
   letter-spacing: 0.08em;
+}
+
+.contact-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklch, var(--border) 75%, transparent);
+  background: color-mix(in oklch, var(--card) 45%, transparent);
+  padding: 0.6rem 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: color 0.3s, border-color 0.3s, background 0.3s, transform 0.3s;
+}
+.contact-copy:hover {
+  color: var(--foreground);
+  border-color: color-mix(in oklch, var(--primary) 55%, transparent);
+  transform: translateY(-1px);
+}
+.contact-copy--done {
+  color: var(--primary);
+  border-color: color-mix(in oklch, var(--primary) 65%, transparent);
+  background: color-mix(in oklch, var(--primary) 14%, transparent);
+}
+.contact-copy:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 .contact-grid {

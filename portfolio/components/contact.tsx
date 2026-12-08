@@ -1,8 +1,8 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
-import { ArrowUpRight, Download, Mail, MapPin } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowUpRight, Check, Copy, Download, Mail, MapPin } from "lucide-react";
 
 import { FiverrIcon, GithubIcon, LinkedinIcon } from "@/components/icons";
 import { FadeIn, LinesReveal } from "@/components/motion";
@@ -52,11 +52,22 @@ const faqJsonLd = {
 
 export function Contact() {
   const ref = useRef<HTMLElement>(null);
+  const [copied, setCopied] = useState(false);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end end"],
   });
   const scale = useTransform(scrollYProgress, [0, 1], [0.92, 1]);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.location.href = `mailto:${profile.email}`;
+    }
+  };
 
   return (
     <section ref={ref} id="contact" className="section-pad--contact">
@@ -97,15 +108,30 @@ export function Contact() {
           </FadeIn>
 
           <FadeIn delay={0.25}>
-            <a
-              href={profile.resume}
-              download
-              className="contact-resume"
-            >
-              <Download className="icon-4" aria-hidden="true" />
-              Download résumé
-              <span className="contact-resume__badge">PDF</span>
-            </a>
+            <div className="contact-actions">
+              <a
+                href={profile.resume}
+                download
+                className="contact-resume"
+              >
+                <Download className="icon-4" aria-hidden="true" />
+                Download résumé
+                <span className="contact-resume__badge">PDF</span>
+              </a>
+              <button
+                type="button"
+                className={copied ? "contact-copy contact-copy--done" : "contact-copy"}
+                onClick={copyEmail}
+                aria-live="polite"
+              >
+                {copied ? (
+                  <Check className="icon-4" aria-hidden="true" />
+                ) : (
+                  <Copy className="icon-4" aria-hidden="true" />
+                )}
+                {copied ? "Copied!" : "Copy email"}
+              </button>
+            </div>
           </FadeIn>
 
           <div className="contact-grid">
