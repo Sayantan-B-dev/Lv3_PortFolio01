@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUp, Lock, Mail } from "lucide-react";
+import { ArrowUp, Download, Lock, Mail } from "lucide-react";
 import Link from "next/link";
 
 import { Marquee } from "@/components/marquee";
@@ -75,6 +75,12 @@ export function Footer() {
                 <a href={`mailto:${profile.email}`} className="site-footer__col-link">
                   <Mail className="icon-4" />
                   Send an email
+                </a>
+              </li>
+              <li>
+                <a href={profile.resume} download className="site-footer__col-link">
+                  <Download className="icon-4" />
+                  Download résumé
                 </a>
               </li>
             </ul>

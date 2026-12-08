@@ -2,7 +2,7 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
-import { ArrowDown, Mail, RotateCcw } from "lucide-react";
+import { ArrowDown, Download, Mail, RotateCcw } from "lucide-react";
 
 import { GlobeCanvas } from "@/components/globe";
 import { GridDistortion } from "@/components/grid-distortion";
@@ -133,6 +133,14 @@ export function Hero() {
                 >
                   <Mail className="icon-4" aria-hidden="true" />
                   Get in touch
+                </a>
+                <a
+                  href={profile.resume}
+                  download
+                  className="hero__btn-ghost hero__btn-resume"
+                >
+                  <Download className="icon-4" aria-hidden="true" />
+                  Download CV
                 </a>
               </div>
               <div className="hero__socials">

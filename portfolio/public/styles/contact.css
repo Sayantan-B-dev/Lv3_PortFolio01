@@ -58,6 +58,33 @@
   color: var(--primary);
 }
 
+.contact-resume {
+  margin-top: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklch, var(--primary) 45%, transparent);
+  padding: 0.6rem 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--primary);
+  transition: border-color 0.3s, background 0.3s, transform 0.3s;
+}
+.contact-resume:hover {
+  border-color: color-mix(in oklch, var(--primary) 70%, transparent);
+  background: color-mix(in oklch, var(--primary) 14%, transparent);
+  transform: translateY(-1px);
+}
+.contact-resume__badge {
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--primary) 18%, transparent);
+  padding: 0.1rem 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+}
+
 .contact-grid {
   margin-top: 4rem;
   display: grid;

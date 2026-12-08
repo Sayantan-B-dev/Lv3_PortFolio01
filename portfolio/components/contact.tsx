@@ -2,7 +2,7 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Download, Mail, MapPin } from "lucide-react";
 
 import { FiverrIcon, GithubIcon, LinkedinIcon } from "@/components/icons";
 import { FadeIn, LinesReveal } from "@/components/motion";
@@ -93,6 +93,18 @@ export function Contact() {
               <Mail className="icon-6 contact-email__icon" aria-hidden="true" />
               <span className="contact-email__addr">Send me an email</span>
               <ArrowUpRight className="icon-6 contact-email__arrow" aria-hidden="true" />
+            </a>
+          </FadeIn>
+
+          <FadeIn delay={0.25}>
+            <a
+              href={profile.resume}
+              download
+              className="contact-resume"
+            >
+              <Download className="icon-4" aria-hidden="true" />
+              Download résumé
+              <span className="contact-resume__badge">PDF</span>
             </a>
           </FadeIn>
 

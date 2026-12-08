@@ -9,6 +9,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/sayantanbharati/",
   github: "https://github.com/Sayantan-B-dev",
   fiverr: "https://www.fiverr.com/sayantan_dev?public_mode=true",
+  resume: "/resume/SayantanBharati_Resume_v4_main.pdf",
   summary:
     "Full Stack Web Developer with experience in the MERN stack and building responsive, user-friendly web applications. Focused on writing clean, maintainable code, creating efficient workflows, and developing practical solutions that make a real difference.",
 };

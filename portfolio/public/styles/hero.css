@@ -243,6 +243,16 @@
   border-color: color-mix(in oklch, var(--primary) 60%, transparent);
   background: color-mix(in oklch, var(--primary) 10%, transparent);
 }
+.hero__btn-resume {
+  border-color: color-mix(in oklch, var(--primary) 45%, transparent);
+  color: var(--primary);
+}
+.hero__btn-resume:hover {
+  border-color: color-mix(in oklch, var(--primary) 70%, transparent);
+  background: color-mix(in oklch, var(--primary) 14%, transparent);
+}
+.hero__btn-resume svg { transition: transform 0.3s; }
+.hero__btn-resume:hover svg { transform: translateY(2px); }
 
 .hero__socials {
   display: flex;
