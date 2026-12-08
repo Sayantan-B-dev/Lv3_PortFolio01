@@ -10,6 +10,7 @@ import remarkGfm from "remark-gfm";
 import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
 import { PLACEHOLDER_IMAGE } from "@/lib/blog";
 import { postsCollection } from "@/lib/mongo";
+import { ReadingProgress } from "@/components/reading-progress";
 
 export const dynamic = "force-dynamic";
 
@@ -81,6 +82,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 
   return (
     <main id="main-content" tabIndex={-1} className="page-main page-main--padded">
+      <ReadingProgress targetId="main-content" />
       <div className="container-x">
         <div className="blog-post">
           <Link href="/blog" className="blog-back">
