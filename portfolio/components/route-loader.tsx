@@ -1,13 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { Atom } from "react-loading-indicators";
 
 const THEME_ATOM = "#c4b5fd";
 
 export function RouteLoader() {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  // Blog tag/search navigations keep the same pathname; include the query so
+  // the loader still clears instead of covering the page for the 8s timeout.
+  const navKey = `${pathname}?${searchParams.toString()}`;
   const [loading, setLoading] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -18,7 +22,7 @@ export function RouteLoader() {
       clearTimeout(timer.current);
       timer.current = null;
     }
-  }, [pathname]);
+  }, [navKey]);
 
   useEffect(() => {
     const show = () => {

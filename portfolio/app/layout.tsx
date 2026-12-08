@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { SiteHeader } from "@/components/site-header";
@@ -78,7 +79,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           className="glow-cursor--fullscreen"
         /> */}
         <SmoothScroll>
-          <RouteLoader />
+          <Suspense fallback={null}>
+            <RouteLoader />
+          </Suspense>
           <SiteHeader />
           {children}
           <Footer />

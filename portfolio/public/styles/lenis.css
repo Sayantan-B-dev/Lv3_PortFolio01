@@ -1,0 +1,28 @@
+/* ============================================================
+   lenis.css: required Lenis smooth-scroll baseline.
+   Lenis adds .lenis / .lenis-smooth / .lenis-stopped classes to
+   <html>. Without these rules the native `scroll-behavior: smooth`
+   fights the JS smoother and the page can feel stuck or janky.
+   See https://github.com/darkroomengineering/lenis#recommended-css
+   ============================================================ */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}

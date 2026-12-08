@@ -11,9 +11,22 @@ import { navLinks, profile } from "@/lib/resume";
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [menuPath, setMenuPath] = useState<string | null>(null);
   const [active, setActive] = useState<string | null>(null);
   const pathname = usePathname();
   const onHome = pathname === "/";
+  // The menu is implicitly closed when the route changes (incl. browser back),
+  // so the body scroll lock can never leak into the next page.
+  const isOpen = open && menuPath === pathname;
+  const closeMenu = () => setOpen(false);
+  const toggleMenu = () => {
+    if (isOpen) {
+      setOpen(false);
+    } else {
+      setMenuPath(pathname);
+      setOpen(true);
+    }
+  };
   const navRef = useRef<HTMLElement>(null);
   const linkRefs = useRef(new Map<string, HTMLAnchorElement>());
   const [pill, setPill] = useState({ left: 0, width: 0, show: false });
@@ -27,11 +40,11 @@ export function SiteHeader() {
 
   // lock body scroll while the mobile menu is open
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    document.body.style.overflow = isOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [open ]);
+  }, [isOpen ]);
 
   // scroll-spy: which section owns the viewport middle
   useEffect(() => {
@@ -76,10 +89,10 @@ export function SiteHeader() {
   }, [active ]);
 
   return (
-    <header className={scrolled || open ? "site-header site-header--scrolled" : "site-header"}>
+    <header className={scrolled || isOpen ? "site-header site-header--scrolled" : "site-header"}>
       <div className="site-header__inner">
         {/* monogram */}
-        <a href={onHome ? "#top" : "/"} className="site-header__brand" onClick={() => setOpen(false)}>
+        <a href={onHome ? "#top" : "/"} className="site-header__brand" onClick={closeMenu}>
           <span className="site-header__brand-name">Sayantan</span>
           <span className="site-header__brand-accent">
             B dev
@@ -147,17 +160,17 @@ export function SiteHeader() {
           <button
             type="button"
             className="site-header__burger"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
+            onClick={toggleMenu}
           >
-            {open ? <X className="icon-5" aria-hidden="true" /> : <Menu className="icon-5" aria-hidden="true" />}
+            {isOpen ? <X className="icon-5" aria-hidden="true" /> : <Menu className="icon-5" aria-hidden="true" />}
           </button>
         </div>
       </div>
 
       {/* mobile menu */}
-      {open && (
+      {isOpen && (
         <nav className="site-header__mobile-nav">
           {navLinks.map((link, i) => (
             <a
@@ -168,7 +181,7 @@ export function SiteHeader() {
                   ? "site-header__mobile-link site-header__mobile-link--active"
                   : "site-header__mobile-link"
               }
-              onClick={() => setOpen(false)}
+              onClick={closeMenu}
             >
               <span className="site-header__nav-index">0{i + 1}</span>
               {link.label}
@@ -177,7 +190,7 @@ export function SiteHeader() {
           <Link
             href="/blog"
             className="site-header__mobile-link"
-            onClick={() => setOpen(false)}
+            onClick={closeMenu}
           >
             <span className="site-header__nav-index">06</span>
             Blog
@@ -185,7 +198,7 @@ export function SiteHeader() {
           <a
             href="#contact"
             className="site-header__mobile-cta"
-            onClick={() => setOpen(false)}
+            onClick={closeMenu}
           >
             Hire me
           </a>

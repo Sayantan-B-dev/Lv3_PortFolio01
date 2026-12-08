@@ -1,12 +1,18 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 
 const easeInOutCubic = (t: number) =>
   t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const lenisRef = useRef<Lenis | null>(null);
+  const cancelFlightRef = useRef<() => void>(() => {});
+  const prevPathRef = useRef(pathname);
+
   useEffect(() => {
     const coarse =
       window.matchMedia?.("(pointer: coarse)").matches ?? false;
@@ -36,6 +42,8 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
         lenis.start();
       }
     };
+    lenisRef.current = lenis;
+    cancelFlightRef.current = cancelFlight;
     const flyTo = (targetY: number, duration: number) => {
       cancelFlight();
       lenis.stop();
@@ -131,8 +139,28 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       window.removeEventListener("load", handleResize);
       lenis.start();
       lenis.destroy();
+      lenisRef.current = null;
+      cancelFlightRef.current = () => {};
     };
   }, []);
+
+  // App Router swaps page content without a window load/resize event, so
+  // remeasure on every route change and land fresh pages at the top. Without
+  // this, the cached scroll limit can leave the new page stuck mid-way.
+  useEffect(() => {
+    if (prevPathRef.current === pathname) return;
+    prevPathRef.current = pathname;
+    cancelFlightRef.current();
+    const settle = requestAnimationFrame(() => {
+      const lenis = lenisRef.current;
+      if (!lenis) return;
+      lenis.resize();
+      if (!window.location.hash) {
+        lenis.scrollTo(0, { immediate: true });
+      }
+    });
+    return () => cancelAnimationFrame(settle);
+  }, [pathname]);
 
   return <>{children}</>;
 }

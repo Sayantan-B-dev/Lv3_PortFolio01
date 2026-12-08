@@ -11,7 +11,8 @@
   place-items: center;
   background: transparent;
   animation: route-loader-in 0.18s ease-out;
-  pointer-events: all;
+  /* Non-blocking: a transparent loading hint that never traps scroll/clicks. */
+  pointer-events: none;
 }
 
 .route-loader__bar {
